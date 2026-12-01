@@ -1,0 +1,27 @@
+first signed gates with direct five-input exclusions 35 of 60
+excluded 56 of 60
+remaining [(0, 5, 1, 1), (1, 4, 1, 1), (2, 3, 0, 0), (2, 3, 1, 1)]
+excluded 56 of 60
+0 5 1 1 excluded 74 of 77
+1 4 1 1 excluded 74 of 77
+2 3 0 0 excluded 71 of 77
+2 3 1 1 excluded 74 of 77
+depth 3 ruled out 1436 of 1470 remaining 34
+depth 4 ruled out 4070 of 4110 remaining 40
+depth 5 ruled out 5784 of 5792 remaining 8
+depth 6 ruled out 1384 of 1384 remaining 0
+minors.json: OK
+minor-cache.json: OK
+minor-two.json: OK
+second-minors.json: OK
+depth3.jsonl: OK
+depth4.jsonl: OK
+depth5.jsonl: OK
+depth6.jsonl: OK
+initial 4 surviving out of 60
+2 15
+3 34 unique leaf checks 852
+4 40 unique leaf checks 1604
+5 8 unique leaf checks 2032
+6 0 unique leaf checks 2129
+all signed prefixes excluded

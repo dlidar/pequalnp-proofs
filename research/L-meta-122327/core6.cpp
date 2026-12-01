@@ -30,4 +30,8 @@ bool go(State s,int n,int k){
  }}
  return false;
 }
-int main(int argc,char**argv){goal=stoull(argv[1]);State s{};for(int r=0;r<64;r++)for(int i=0;i<6;i++)if(r>>i&1)s[i]|=W(1)<<r;bool res=go(s,6,stoi(argv[2]));cout<<(res?"fits":"excluded")<<" "<<goal<<" ";for(auto const&t:seen)cout<<t.size()<<" ";cout<<endl;}
+int main(int argc,char**argv){
+ if(argc!=3){cerr<<"expected a truth-table mask and a gate budget from 0 through 9"<<endl;return 2;}
+ int budget=stoi(argv[2]);
+ if(budget<0||budget>=10){cerr<<"supported gate budgets are 0 through 9"<<endl;return 2;}
+ goal=stoull(argv[1]);State s{};for(int r=0;r<64;r++)for(int i=0;i<6;i++)if(r>>i&1)s[i]|=W(1)<<r;bool res=go(s,6,budget);cout<<(res?"fits":"excluded")<<" "<<goal<<" ";for(auto const&t:seen)cout<<t.size()<<" ";cout<<endl;}
