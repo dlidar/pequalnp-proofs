@@ -13,3 +13,13 @@ Fast9.lean now excludes all circuits of at most nine gates in the pinned kernel.
 The ten-gate kernel replay is in progress. Run bash replay.sh in the pinned Lean environment to regenerate the 66 root files and the single-file candidate. Audit.lean is generated from the posted template. An unconditional exact-value result requires the completed assembly and successful audit.
 
 Shared.lean also kernel-checks the second eleven-gate construction and its exact one-inverter profile. This revision uses lists throughout the finite case replay so that every operation reduces in the Lean kernel. The exact-base project's plain-file checker accepted the generated source shape. The unconditional ten-gate exclusion still requires all 66 root proofs and their final assembly.
+
+The exact monotone formula minimum is 14 binary gates. MonotoneFormula.lean checks the upper witness on all 25 cells. The formula enumeration and the independent Karchmer–Wigderson protocol search both exclude 13 gates. The latter verifies the signed weight bound on every legal leaf rectangle, then enumerates both row and column splits with integer budget allocations. Its 14-leaf exclusion visits 630037 subproblems. Reproduce with:
+
+```sh
+python3 monotone-formula.py
+g++ -O3 -std=c++20 protocol-bound.cpp -o protocol-bound
+./protocol-bound < protocol.dat
+```
+
+The ten-gate unrestricted kernel replay now uses smaller slices on expensive roots. The project file guard passed the regenerated single-file candidate. Slice sizes are scheduling hints. The kernel checks each slice and the joins.
