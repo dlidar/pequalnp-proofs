@@ -1,0 +1,17 @@
+'SignedDNF20580.axis_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedDNF20580.term_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedDNF20580.cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedDNF20580.positive_cover' depends on axioms: [propext]
+'SignedDNF20580.negative_cover' depends on axioms: [propext]
+'SignedDNF20580.positive_price' depends on axioms: [propext]
+'SignedDNF20580.negative_price' depends on axioms: [propext]
+'SignedDNF20580.complementary' depends on axioms: [propext]
+'PEqualNP.Research.PriorCircuit.shape' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.PriorCircuit.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.PriorCircuit.agrees' does not depend on any axioms
+'PEqualNP.Research.ExactCircuit.shape' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.ExactCircuit.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.ExactCircuit.agrees' does not depend on any axioms
+'PEqualNP.Research.BudgetCircuit.shape' depends on axioms: [propext, Quot.sound]
+'PEqualNP.Research.BudgetCircuit.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PEqualNP.Research.BudgetCircuit.errors' depends on axioms: [propext]

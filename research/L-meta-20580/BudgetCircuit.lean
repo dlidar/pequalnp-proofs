@@ -1,0 +1,185 @@
+import Mathlib
+import PEqualNP.Library.Helpers.PromiseColTree
+
+namespace PEqualNP.Research.BudgetCircuit
+
+open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+open PEqualNP.Library.Helpers.Replay PEqualNP.Library.Helpers.PromiseColTree
+open PEqualNP.Represents
+
+def targetRows : List ℕ := [0xf2bc7573, 0x59092a9d, 0xc443c8c2, 0x1d58483a, 0x1b7982bb, 0xa8882290, 0x74d0fd25, 0x41402, 0x6879a8a5, 0xd65a6f1a, 0x7455fba3, 0x24508c1a, 0x3050a010, 0x68658ad5, 0x10a00735, 0x5e55690e, 0x6ab804a4, 0xb01458, 0xf447af40, 0xb07351, 0xa88c2290, 0x40d9d7bc, 0x40241486, 0x54058082, 0x6891afb9, 0x50ddf79e, 0x553080be, 0x28c180f8, 0x6ac8ae9e, 0xa6860e80, 0x20508c18, 0x10f01050]
+def actualRows : List ℕ := [0xd0bc7573, 0x48080a94, 0xc443c8c2, 0xc584822, 0x1a7982bb, 0xa8882290, 0x7450f921, 0x41402, 0x686888a4, 0xd6586f1a, 0x7455f9a3, 0x24508c1a, 0x3050a010, 0x68658ad5, 0x10200331, 0x5e55690e, 0x482800a4, 0xb01458, 0xf447af40, 0xb07351, 0xa8882290, 0x4059d398, 0x40241486, 0x50050082, 0x688007b8, 0x505df79a, 0x443000be, 0x28c180f8, 0x6ac8aa9e, 0xa4060880, 0x20508c18, 0x10f01050]
+def codes : List (ℕ × ℕ × ℕ) := [
+    (1,19,31),
+    (1,17,45),
+    (1,64,65),
+    (1,0,61),
+    (1,47,54),
+    (1,67,68),
+    (1,66,69),
+    (1,18,38),
+    (1,12,55),
+    (1,71,72),
+    (1,44,52),
+    (1,73,74),
+    (1,28,36),
+    (1,52,76),
+    (1,75,77),
+    (1,6,10),
+    (1,53,79),
+    (1,78,80),
+    (0,70,81),
+    (1,29,35),
+    (1,57,83),
+    (1,13,33),
+    (1,84,85),
+    (1,15,28),
+    (1,50,87),
+    (1,4,61),
+    (1,9,39),
+    (1,89,90),
+    (1,88,91),
+    (0,86,92),
+    (1,16,60),
+    (1,1,42),
+    (1,1,28),
+    (1,46,96),
+    (1,5,20),
+    (1,54,98),
+    (1,97,99),
+    (1,4,58),
+    (1,25,43),
+    (1,21,102),
+    (1,101,103),
+    (1,100,104),
+    (1,79,90),
+    (1,2,51),
+    (1,106,107),
+    (1,15,36),
+    (1,3,41),
+    (1,109,110),
+    (1,108,111),
+    (0,105,112),
+    (1,79,103),
+    (1,10,23),
+    (1,8,40),
+    (1,14,39),
+    (1,80,117),
+    (1,0,62),
+    (1,34,119),
+    (1,118,120),
+    (1,22,37),
+    (1,94,122),
+    (1,26,32),
+    (1,123,124),
+    (1,116,125),
+    (0,121,126),
+    (1,13,27),
+    (1,2,18),
+    (1,128,129),
+    (1,48,68),
+    (1,38,131),
+    (0,130,132),
+    (1,31,59),
+    (1,72,134),
+    (1,91,135),
+    (1,77,99),
+    (1,24,27),
+    (1,60,138),
+    (1,137,139),
+    (0,136,140),
+    (1,14,101),
+    (1,19,52),
+    (1,142,143),
+    (1,85,144),
+    (1,11,53),
+    (1,124,146),
+    (1,111,147),
+    (0,145,148),
+    (1,62,116),
+    (1,74,150),
+    (1,30,46),
+    (1,40,152),
+    (1,11,153),
+    (1,151,154),
+    (1,69,114),
+    (0,155,156),
+    (1,45,63),
+    (1,107,158),
+    (1,115,159),
+    (1,33,90),
+    (1,98,161),
+    (1,119,162),
+    (0,160,163),
+    (1,83,129),
+    (1,131,165),
+    (1,49,63),
+    (1,104,167),
+    (0,166,168),
+    (1,65,154),
+    (1,42,143),
+    (1,35,109),
+    (1,25,172),
+    (1,171,173),
+    (0,170,174),
+    (1,48,50),
+    (1,139,176),
+    (1,18,37),
+    (1,115,178),
+    (1,173,179),
+    (0,177,180),
+    (1,9,51),
+    (1,59,182),
+    (1,24,183),
+    (1,178,184),
+    (1,4,42),
+    (1,16,186),
+    (1,110,187),
+    (1,150,188),
+    (0,185,189),
+    (1,7,22),
+    (1,59,191),
+    (1,102,192),
+    (1,120,193),
+    (1,44,95),
+    (1,85,195),
+    (1,88,196),
+    (0,194,197),
+    (1,82,93),
+    (1,113,127),
+    (1,133,141),
+    (1,149,157),
+    (1,164,169),
+    (1,175,181),
+    (1,190,198),
+    (1,199,200),
+    (1,201,202),
+    (1,203,204),
+    (1,205,206),
+    (1,207,208),
+    (1,209,210),
+    (0,180,26),
+    (1,211,212)]
+
+def circuit : Circuit :=
+  ⟨codes.map (fun (o,a,b) => if o = 2 then ⟨.not, [a]⟩ else ⟨if o = 0 then .and else .or, [a,b]⟩), 213⟩
+
+theorem shape : FanInTwo circuit ∧ circuit.size = 150 := by
+  refine ⟨fanInTwoB_sound ?_, ?_⟩ <;> decide +kernel
+
+theorem represented : Represents (fun (u v : Fin 32) => (actualRows.getD u.val 0).testBit v.val) circuit := by
+  apply represents_of_tcols (N := 10) (D := 8) (by decide) circuit
+  · intro r hr
+    simp only [actualRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+    omega
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+def extras (left right : List ℕ) : ℕ :=
+  ((List.range 32).map (fun u =>
+    ((List.range 32).filter (fun v => (left.getD u 0).testBit v && !(right.getD u 0).testBit v)).length)).sum
+theorem errors : extras actualRows targetRows = 0 ∧ extras targetRows actualRows = 53 := by decide +kernel
+end PEqualNP.Research.BudgetCircuit
+#print axioms PEqualNP.Research.BudgetCircuit.shape
+#print axioms PEqualNP.Research.BudgetCircuit.represented
+#print axioms PEqualNP.Research.BudgetCircuit.errors
