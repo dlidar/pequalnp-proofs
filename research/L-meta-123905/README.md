@@ -1,0 +1,9 @@
+# Promise table 16133349
+
+The two independently constructed eleven-gate circuits implement rows 5, 7, 11, 12 and 15 on one active row and one active column. In each row mask, column zero is the least significant bit. One construction is a formula. The other uses internal fanout. Both pass validate.py. Witness.lean establishes fan-in, backward references, size and agreement on all 25 inputs in Lean 4.36.0.
+
+solve.cpp enumerates active wires on the 25 cells. A circuit with k further gates and t NOT operations can use at most k+1-t currently active wires. A positive and negative cell must be separated by an active wire. When no NOT remains, the positive cell must have a 1 and the negative cell a 0 on that wire. The program enumerates every viable initial subset and binary or unary operation, allowing either consumed operand to remain live. It found no solution through ten gates. At eleven it found the second witness. formula.py independently enumerates the smaller operand of a binary formula root and recursively checks the required positive and negative rows of its other operand.
+
+Core.lean specializes the live-wire compilation from the earlier Mask5087 proof, derived from upstream L-meta-7277. Lower8.lean proves that eight gates cannot suffice, for arbitrary fan-in-at-most-two circuits, including NOT. This checkpoint contains a computational exact minimum of eleven. The final kernel exclusion of ten gates is pending.
+
+To replay the checked Lean results, place these sources together in the pinned project environment with PEqualNP.Defs.Represents available. Add the source directory to LEAN_PATH. Run lean -o Core.olean Core.lean, lean Lower8.lean and lean Witness.lean. For the independent computations run g++ -O3 -std=c++20 solve.cpp -o solve, ./solve > solve.log, python3 formula.py and python3 validate.py.
