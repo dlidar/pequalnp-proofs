@@ -19,3 +19,7 @@ Run the executable with arguments 9 prices for the universal repair census. It e
 cuts.py independently minimizes monotone rectangle circuits on each of the ten unordered balanced input splits, for both choices of output polarity. Side encoders may share internal gates. The best of the twenty cases costs 18. A 13-gate general AND/OR/NOT SAT run is a separate search.
 
 Build the Lean files using the project's pinned Lean 4.36.0 environment with PEqualNP.Defs available. From this directory append it to LEAN_PATH and compile Repair, Witness, Profiles and Circuits in that order using lean -o NAME.olean NAME.lean.
+
+Sharp.lean proves the matching five-gate formula lower bound for the sixth raw input, using a 128-entry integer potential on seven rows. All 16 pairs of price lemmas are kernel-checked. Run bash replay.sh in the pinned project environment for the complete Lean audit. shared_sharp.py also checks shared circuits independently.
+
+The separate unrestricted thirteen-slot SAT search returned UNKNOWN after 900 seconds.
