@@ -1,0 +1,8 @@
+7 17
+8 24
+quotient UNSAT 10 nodes 29202 root moves 43
+quotient UNSAT 11 nodes 437364 root moves 43
+quotient UNSAT 12 nodes 6350835 root moves 43
+quotient SAT 13 nodes 2358299
+independent UNSAT 12 nodes 1978929 pruned 102664335
+verified lifted witness 14 gates on 256 rows
