@@ -15,7 +15,7 @@ def binaryChildren (t : Nat) (ws : List Sig) : List State :=
 def pass (k : Nat) (x : State) : Bool :=
   decide (x.2.length + x.1 ≤ k+1) && (cuts (decide (0 < x.1)) x.2 == top) && permit k x.1 x.2
 
-def normalize (x : State) : State := (x.1, x.2.mergeSort fun a b => decide (a ≤ b))
+def normalize (x : State) : State := x
 
 def nextStates (k t : Nat) (ws : List Sig) : List State :=
   ((unaryChildren t ws ++ binaryChildren t ws).filter (pass k)).map normalize
@@ -23,14 +23,7 @@ def nextStates (k t : Nat) (ws : List Sig) : List State :=
 def feasible (k : Nat) (x : State) : Prop :=
   x.2.Nodup ∧ (∀ w ∈ x.2, valid w) ∧ live k x.1 x.2.toFinset
 
-theorem normalize_feasible {k : Nat} {x : State} (hf : feasible k x) : feasible k (normalize x) := by
-  obtain ⟨hn,hv,hl⟩ := hf
-  have hp := x.2.mergeSort_perm (le := fun a b => decide (a ≤ b))
-  refine ⟨hp.nodup_iff.mpr hn, fun w hw => hv _ (hp.mem_iff.mp hw), ?_⟩
-  change live k x.1 (x.2.mergeSort _).toFinset
-  have he : (x.2.mergeSort (fun a b => decide (a ≤ b))).toFinset = x.2.toFinset := by
-    ext w; simpa using (hp.mem_iff (a := w))
-  rwa [he]
+theorem normalize_feasible {k : Nat} {x : State} (hf : feasible k x) : feasible k (normalize x) := hf
 
 theorem feasible_pass {k : Nat} {x : State} (hf : feasible k x) : pass k x = true := by
   obtain ⟨hn,hv,hl⟩ := hf

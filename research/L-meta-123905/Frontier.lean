@@ -1,7 +1,7 @@
 import State
 namespace PEqualNP.Outside.Table123905
 
-def distinctStates (xs : List State) : List State := (Std.HashSet.ofList xs).toList
+def distinctStates (xs : List State) : List State := xs
 
 theorem mem_distinct {x : State} {xs : List State} : x ∈ distinctStates xs ↔ x ∈ xs := by
   simp [distinctStates]

@@ -4,7 +4,7 @@ set -euo pipefail
 export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
 python3 generate-blocks.py
 python3 assemble.py
-for mod in Witness Core Orientation Force Fast Fast9 State Frontier Framework Blocks; do
+for mod in Witness Shared Core Orientation Force Fast Fast9 State Frontier Framework Blocks; do
   lean -o "$mod.olean" "$mod.lean"
 done
 while read -r mod; do lean -o "$mod.olean" "$mod.lean"; done < block-order
