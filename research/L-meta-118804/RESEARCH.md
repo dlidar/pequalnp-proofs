@@ -1,0 +1,7 @@
+# Eleven gates for the eight-input edge function
+
+The minimum is eleven gates with AND and OR, or with AND, OR and unrestricted NOT. This refutes the posted strict-saving statement L-meta-118804. In the eleven-gate monotone witness, two OR gates first merge vertices 0 and 1, and vertices 4 and 5. The resulting graph on six signals consists of a four-clique with two pendant edges.
+
+The lower bound fixes inputs 1, 5, 2 and 3 to false in order. Each input is essential at the time it is fixed, and each surviving cofactor is nonconstant. Drop.lean proves that each restriction saves at least one gate for the project's general fan-in-two circuit semantics. The surviving four vertices 0, 4, 6 and 7 form a clique. Its seven-gate lower bound is the project's existing fourLower2 theorem from L-meta-1433. Lower.lean applies the four restrictions. Result.lean combines that lower bound with the monotone witness and states the exact negation of the desk assignment.
+
+For a local Lean replay, use upstream revision 60161243826570a9c92d2752bec0224eb9efe53d and its pinned Lean 4.36.0 environment with PEqualNP.Defs built. Run bash replay.sh /path/to/project. The script authenticates the original L_meta_1433.lean source by SHA-256 and extracts the needed declarations unchanged. The lightweight independent witness check runs with python3 check_witness.py. An alternative exhaustive truth-table search is provided in full_search.cpp. Its two numerical arguments are the total budget and the exact number of NOT gates.
