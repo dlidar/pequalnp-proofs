@@ -1,0 +1,2 @@
+'Research.Quotient120947.quotient_with_inverter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Quotient120947.quotient_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

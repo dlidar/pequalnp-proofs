@@ -1,0 +1,7 @@
+# One inverter and the seven-input quotient of L-meta-120947
+
+Zigler's positive twin, upstream PR #128439, implies the exact negation in Audit.lean. For reproducibility, fetch its file at commit ce924f50c4806cbb3e0e423d5ee73b87efdfeffe from lean/PEqualNP/Outside/L_meta_120946.lean. The 14-gate witness was checked separately on all 256 rows.
+
+Vertices 1 and 2 have identical neighborhoods and may be merged by OR. Quotient.lean proves that appending the new raw input costs exactly one gate in the explicit lift and gives a 13-gate monotone witness for the quotient. Transfer.lean shows every quotient circuit using any positive number of inverters requires at least 13 gates. The corresponding eight-input lower bound with any inverter is 14. These theorems compiled in Lean 4.36.0. Their external dependency for circuit evaluation is in the sibling directory L-meta-121893/PEqualNP/Research.
+
+The integer searches supplement the kernel checks. The lower bounds of 13 and 14 for monotone circuits follow by enumerating gates on all minimal positive and maximal negative assignments. From this directory run python3 check.py with the downloaded twin file present to recreate the cases and test the full witness. Compile each sibling source L-meta-121893/src-fast.cpp and src-frontier.cpp with -std=c++20 -O3, and invoke each binary with case7 12 and case8 13. For the Lean proofs, add this directory to LEAN_PATH in the project's pinned environment and build the restriction dependency, the twin file, Quotient, Transfer and Audit in that order.

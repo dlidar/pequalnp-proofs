@@ -1,0 +1,1 @@
+'Research.L_meta_120947_negation' depends on axioms: [propext, Classical.choice, Quot.sound]
