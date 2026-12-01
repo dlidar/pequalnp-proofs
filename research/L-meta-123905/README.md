@@ -7,3 +7,7 @@ solve.cpp enumerates active wires on the 25 cells. A circuit with k further gate
 Core.lean specializes the live-wire compilation from the earlier Mask5087 proof, derived from upstream L-meta-7277. Lower8.lean proves that eight gates cannot suffice, for arbitrary fan-in-at-most-two circuits, including NOT. This checkpoint contains a computational exact minimum of eleven. The final kernel exclusion of ten gates is pending.
 
 To replay the checked Lean results, place these sources together in the pinned project environment with PEqualNP.Defs.Represents available. Add the source directory to LEAN_PATH. Run lean -o Core.olean Core.lean, lean Lower8.lean and lean Witness.lean. For the independent computations run g++ -O3 -std=c++20 solve.cpp -o solve, ./solve > solve.log, python3 formula.py and python3 validate.py.
+
+Fast9.lean now excludes all circuits of at most nine gates in the pinned kernel. Orientation.lean proves that a tight live-wire computation admits a single polarity per wire. Force.lean turns that necessity into a bit-mask test, and Fast.lean proves the accelerated search complete. The exact-value assembly was type-checked conditional on the ten-gate exclusions, and CheckIndices.lean verifies that the 66 starting configurations cover every case.
+
+The ten-gate kernel replay is in progress. Run bash replay.sh in the pinned Lean environment to regenerate the 66 root files and the single-file candidate. Audit.lean is generated from the posted template. An unconditional exact-value result requires the completed assembly and successful audit.
