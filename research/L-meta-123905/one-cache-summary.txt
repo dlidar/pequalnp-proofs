@@ -1,0 +1,1 @@
+tested 70 cost11=0 cost12=0 cost13=21 cost14=49

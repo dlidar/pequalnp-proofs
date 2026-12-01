@@ -5,8 +5,8 @@ export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
 python3 generate-blocks.py
 python3 refine-blocks.py
 python3 assemble.py
-for mod in Witness Shared MonotoneFormula Core Orientation Force Fast Fast9 State Frontier Framework Blocks; do
+for mod in Witness Shared MonotoneFormula CachedExample Core Orientation Force Fast Fast9 State Frontier Framework Blocks; do
   lean -j1 -o "$mod.olean" "$mod.lean"
 done
 while read -r mod; do lean -j1 -o "$mod.olean" "$mod.lean"; done < block-order
-for mod in Joined Exact Audit; do lean -j1 -o "$mod.olean" "$mod.lean"; done
+for mod in InverterCases RealInverters Joined Exact Audit; do lean -j1 -o "$mod.olean" "$mod.lean"; done

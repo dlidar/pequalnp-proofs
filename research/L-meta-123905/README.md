@@ -23,3 +23,7 @@ g++ -O3 -std=c++20 protocol-bound.cpp -o protocol-bound
 ```
 
 The ten-gate unrestricted kernel replay now uses smaller slices on expensive roots. The project file guard passed the regenerated single-file candidate. Slice sizes are scheduling hints. The kernel checks each slice and the joins.
+
+Lean checked that any circuit of at most ten gates for this table would give a live computation with at most one inverter. InverterCases.lean assembles every initial state with at least two inverters. RealInverters.lean applies that result to the posted representation predicate. The computation may discard unused gates.
+
+Allowing a single AND or OR of two raw inputs to feed an otherwise unshared monotone formula still gives a minimum of 14 total gates. Across the 70 nonconstant, new preprocessing signals, 21 have minimum decoder size 13 and 49 have minimum decoder size 14. one-cache.cpp computes the exact decoder costs, and verify-caches.py independently evaluates the 70 reported formulas on all 25 inputs. CachedExample.lean checks a matching construction.
